@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mediateca</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,700;1,400&family=MedievalSharp&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --oro-viejo: #b8926a; 
+            --oro-quemado: #c5a059; 
+            --tierra: #1a1512; 
+            --piedra-oscura: #2d241e;
+            --texto-pergamino: #d7ccc8;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { color: var(--texto-pergamino); background-color: var(--tierra); font-family: 'Crimson Pro', serif; line-height: 1.6; overflow-x: hidden; }
+
+        /* NAVEGACIÓN */
+        nav {
+            position: fixed; width: 100%; top: 0; display: flex; justify-content: space-between;
+            padding: 20px 5%; background: rgba(26, 21, 18, 0.9);
+            backdrop-filter: blur(10px); border-bottom: 2px solid var(--oro-viejo); z-index: 1000; align-items: center;
+        }
+        nav h1 { font-family: 'MedievalSharp'; color: var(--oro-quemado); font-size: 1.6rem; }
+        nav ul { display: flex; list-style: none; gap: 30px; }
+        nav a { text-decoration: none; color: var(--texto-pergamino); font-family: 'MedievalSharp'; font-size: 0.9rem; transition: 0.3s; }
+        nav a:hover { color: var(--oro-quemado); }
+
+        .nav-toggle {
+            display: none;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.14);
+            color: var(--texto-pergamino);
+            padding: 10px 12px;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        /* HERO */
+        .hero-page {
+            height: 60vh;
+            position: relative;
+            display: flex; align-items: center; justify-content: center;
+            border-bottom: 2px solid var(--oro-viejo);
+            background: linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(26, 21, 18, 1) 100%), 
+                        url('descargables.jpg') center/cover;
+            margin-top: 60px;
+        }
+        .hero-content { z-index: 2; text-align: center; }
+        .hero-page h2 { 
+            font-family: 'MedievalSharp'; color: var(--oro-quemado); 
+            font-size: clamp(3rem, 10vw, 5rem); text-shadow: 0 0 30px rgba(0,0,0,0.8);
+            letter-spacing: 5px;
+        }
+
+        /* CONTENEDOR PRINCIPAL */
+        .container { padding: 80px 10%; max-width: 1300px; margin: 0 auto; }
+        
+        .subtitulo-seccion {
+            text-align: center; font-size: 1.4rem; color: var(--oro-viejo);
+            font-style: italic; margin-bottom: 60px; letter-spacing: 1px;
+        }
+
+        .grid-descargables { 
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 30px; 
+        }
+
+        .item-card {
+            background: rgba(45, 36, 30, 0.4);
+            padding: 30px;
+            border: 1px solid rgba(184, 146, 106, 0.2);
+            border-radius: 20px 5px 5px 5px; 
+            display: flex; flex-direction: column;
+            transition: 0.3s ease;
+        }
+
+        .item-card:hover {
+            background: rgba(184, 146, 106, 0.1);
+            transform: translateY(-5px);
+            border-color: var(--oro-quemado);
+        }
+
+        .item-card h4 { font-family: 'MedievalSharp'; color: var(--oro-quemado); font-size: 1.5rem; margin-bottom: 15px; }
+        .item-card p { font-size: 1rem; margin-bottom: 25px; flex-grow: 1; opacity: 0.8; }
+        
+        .btn-download { 
+            text-decoration: none; padding: 12px; 
+            color: var(--tierra); background: var(--oro-quemado);
+            font-family: 'MedievalSharp'; text-transform: uppercase; 
+            text-align: center; transition: 0.3s; font-size: 0.8rem;
+            letter-spacing: 1px; border-radius: 3px;
+        }
+
+        /* FOOTER */
+       /* FOOTER REFORZADO */
+footer { 
+    padding: 80px 5% 40px; 
+    background: #0a0a0a; 
+    border-top: 2px solid var(--oro-viejo); 
+    margin-top: 80px;
+    width: 100%;
+    position: relative;
+    overflow: hidden; /* Evita desplazamientos raros */
+}
+
+.footer-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+    gap: 40px; 
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centra contenido interno */
+    text-align: center;
+}
+
+.footer-col h4 { 
+    color: var(--oro-viejo); 
+    font-family: 'MedievalSharp'; 
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.footer-col ul { 
+    list-style: none; 
+    padding: 0;
+}
+
+.footer-col li { margin-bottom: 12px; }
+
+.footer-col a { 
+    color: #8d6e63; 
+    text-decoration: none; 
+    display: flex; 
+    align-items: center; 
+    gap: 10px;
+    transition: 0.3s ease;
+}
+
+.footer-col a:hover { 
+    color: var(--oro-quemado);
+    transform: scale(1.05);
+}
+
+.footer-copyright {
+    text-align: center; 
+    margin-top: 60px; 
+    padding-top: 20px;
+    border-top: 1px solid rgba(184, 146, 106, 0.1);
+    opacity: 0.5; 
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+}
+
+/* FIX ESPECÍFICO PARA MOBILE */
+@media (max-width: 768px) {
+    footer {
+        padding: 60px 10% 30px;
+    }
+    
+    .footer-grid {
+        grid-template-columns: 1fr; /* Una sola columna en mobile */
+        gap: 50px;
+    }
+    
+    .footer-col a {
+        justify-content: center; /* Asegura que iconos y texto estén centrados */
+    }
+}
+       @media (max-width: 768px) {
+            .nav-toggle { display: block; }
+            nav ul { display: none; }
+            nav.nav-open ul { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background: var(--tierra); padding: 20px; }
+
+            /* SCROLL LATERAL PARA MOBILE */
+            .grid-descargables {
+                display: flex; /* Cambiamos grid por flex */
+                overflow-x: auto; /* Habilitamos scroll horizontal */
+                scroll-snap-type: x mandatory; /* Efecto de imán al scrollear */
+                gap: 20px;
+                padding: 20px 0;
+                -webkit-overflow-scrolling: touch; /* Suavidad en iOS */
+            }
+
+            .item-card {
+                min-width: 85%; /* Las tarjetas ocupan casi todo el ancho */
+                scroll-snap-align: center; /* Se centran al soltar */
+            }
+
+            /* Opcional: Ocultar barra de scroll para estética medieval */
+            .grid-descargables::-webkit-scrollbar {
+                display: none;
+            }
+            
+            .hero-page { height: 50vh; }
+            .hero-page h2 { font-size: 3rem; }
+        }
+
+        /* ESTILO DEL RECTÁNGULO POÉTICO */
+.frase-destacada {
+    background: rgba(184, 146, 106, 0.05);
+    border: 1px solid var(--oro-viejo);
+    padding: 40px;
+    text-align: center;
+    margin-bottom: 60px;
+    border-radius: 4px;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+}
+
+.frase-destacada p {
+    font-size: 1.5rem;
+    color: var(--oro-viejo);
+    font-style: italic;
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* RESPONSIVE & SCROLL LATERAL */
+@media (max-width: 768px) {
+    .container { padding: 40px 5%; }
+    
+    .frase-destacada { padding: 25px; margin-bottom: 40px; }
+    .frase-destacada p { font-size: 1.1rem; }
+
+    .grid-descargables {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 20px;
+        padding-bottom: 30px; /* Espacio para el scroll */
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Ocultar barra de scroll en navegadores modernos */
+    .grid-descargables::-webkit-scrollbar { display: none; }
+
+    .item-card {
+        min-width: 85%; /* Para que se vea la siguiente tarjeta al costado */
+        scroll-snap-align: center;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <nav>
+        <button class="nav-toggle"><i class="fas fa-bars"></i></button>
+        <a href="index.html" style="text-decoration:none"><h1>Descargables</h1></a>
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="cursos.html">Cursos</a></li>
+            <li><a href="descargables.html">Mediateca</a></li>
+            <li><a href="historico.html">Crónicas</a></li>
+            <li><a href="amigas.html">Alianzas</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero-page">
+        <div class="hero-content">
+            <h2>Mediateca</h2>
+        </div>
+    </header>
+
+   <main class="container">
+        <section class="frase-destacada">
+            <p>
+                "El conocimiento debe circular como el agua. <br>
+                Guías, manuales y registros para la construcción del hábitat."
+            </p>
+        </section>
+        
+        <div id="contenedor-grid" class="grid-descargables">
+            <article class="item-card">
+                <h4>Biblioteca</h4>
+                <p>Guías sobre quincha, barro y techos vivos.</p>
+                <a href="https://drive.google.com/drive/folders/1rNQOhlE8zWUchbhlbFk6PThwHX6WNbPe?usp=drive_link" class="btn-download">Abrir Carpeta ⤓</a>
+            </article>
+
+            <article class="item-card">
+                <h4>Fonoteca</h4>
+                <p>Ensayos de resistencia y mezclas de cales.</p>
+                <a href="https://drive.google.com/drive/folders/18ApF96UBbhqFyuAMByvnp285SSEK3qaF?usp=drive_link" class="btn-download">Abrir Carpeta ⤓</a>
+            </article>
+
+            <article class="item-card">
+                <h4>Hemeroteca</h4>
+                <p>Modelos demostrativos y diseños base.</p>
+                <a href="https://drive.google.com/drive/folders/1nv6Iwlsyxqiy0IlwX7F6r5nlXHJQWfRo?usp=drive_link" class="btn-download">Abrir Carpeta ⤓</a>
+            </article>
+
+            <article class="item-card">
+                <h4>Mapoteca</h4>
+                <p>Investigación y ensayos técnicos externos.</p>
+                <a href="https://drive.google.com/drive/folders/1d_O5JA_BPjFdaPRZmSRhcTnwO96zkOZ2?usp=drive_link" class="btn-download">Abrir Carpeta ⤓</a>
+            </article>
+
+            <article class="item-card">
+                <h4>Planoteca</h4>
+                <p>Paso a paso para proyectos soberanos.</p>
+                <a href="https://drive.google.com/drive/folders/1A1HBue59uuJXNx7id4nrM58biIXZFJ2a?usp=drive_link" class="btn-download">Abrir Carpeta ⤓</a>
+            </article>
+
+            <article class="item-card">
+                <h4>Videoteca</h4>
+                <p>Gráficos y esquemas técnicos complementarios.</p>
+                <a href="https://drive.google.com/drive/folders/1Z3DBAChBil5CQzRC3E9rfaOBZENncV1e?usp=drive_link" class="btn-download">Abrir Carpeta ⤓</a>
+            </article>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Antonio FUEGO Moretti</h4>
+                <p style="color: #8d6e63;">Laboratorio de Bio-Construcción <br> y Permacultura.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Navegación</h4>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="cursos.html">Cursos</a></li>
+                    <li><a href="descargables.html">Descargables</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Contacto</h4>
+                <ul>
+                    <li><a href="https://www.instagram.com/fuegomoretti/" target="_blank"><i class="fab fa-instagram"></i> Instagram</a></li>
+                    <li><a href="https://www.youtube.com/@colomoretti" target="_blank"><i class="fab fa-youtube"></i> YouTube</a></li>
+                    <li><a href="https://www.facebook.com/antoniocolomoretti" target="_blank"><i class="fab fa-facebook-f"></i> Facebook</a></li>
+                </ul>
+            </div>
+        </div> 
+
+        <div class="footer-copyright">
+            ANNO MMXXVI · TODOS LOS DERECHOS RESERVADOS 
+        </div>
+    </footer>
+
+    <script>
+        const navToggle = document.querySelector('.nav-toggle');
+        const mainNav = document.querySelector('nav');
+        if (navToggle) {
+            navToggle.addEventListener('click', () => mainNav.classList.toggle('nav-open'));
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Antonio Moretti: bioconstrucción, permacultura, cursos y crónicas sobre un hábitat más sustentable y soberano.">
+    <meta name="theme-color" content="#271f1a">
+    <title>Antonio Moretti</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,700;1,400&family=MedievalSharp&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --oro-viejo: #b8926a;
+            --tierra: #271f1a;
+            --piedra-oscura: #2d241e;
+            --musgo-profundo: #241f0e;
+            --barro-seco: #2e2421;
+            --lacre: #8b1e1e;
+            --texto-pergamino: #d7ccc8;
+        }
+
+        /* RESET Y BASE */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            color: var(--texto-pergamino);
+            background-color: var(--tierra);
+            font-family: 'Crimson Pro', serif;
+            line-height: 1.6;
+            font-size: 18px;
+        }
+
+        nav {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 50px;
+            background: rgba(26, 21, 18, 0.98);
+            backdrop-filter: blur(8px);
+            border-bottom: 2px solid var(--oro-viejo);
+            z-index: 1000;
+            align-items: center;
+            gap: 20px;
+        }
+        .nav-toggle {
+            display: none;
+            background: transparent;
+            border: 1px solid var(--oro-viejo);
+            color: var(--texto-pergamino);
+            padding: 10px 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            align-items: center;
+            justify-content: center;
+        }
+        .nav-toggle i {
+            font-size: 1.3rem;
+        }
+        nav h1 { font-family: 'MedievalSharp', cursive; color: var(--oro-viejo); font-size: 1.8rem; }
+        nav ul { display: flex; list-style: none; gap: 30px; align-items: center; }
+        nav a { 
+            text-decoration: none; 
+            color: var(--texto-pergamino); 
+            font-family: 'MedievalSharp', cursive;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;  
+        }
+        nav a:hover { color: var(--oro-viejo); }
+
+       
+/* 👇 AL FINAL DE TODO */
+@media (max-width: 768px) {
+  nav {
+    flex-direction: row;
+    padding: 15px 20px;
+    gap: 15px;
+    text-align: left;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+    width: auto;
+    order: -1;
+    flex-shrink: 0;
+  }
+
+  nav h1 {
+    font-size: 1.3rem;
+    margin: 0;
+    flex: 1;
+  }
+
+  nav ul {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, opacity 0.35s ease;
+    opacity: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  nav.nav-open ul {
+    display: flex;
+    max-height: 500px;
+    opacity: 1;
+    padding: 10px 0;
+  }
+
+  nav a {
+    font-size: 1rem;
+  }
+}
+
+       .hero {
+    height: 140vh;
+    /* Imagen sólida, sin degradados encima */
+    background: url('foto1.png') no-repeat center/cover;
+    border-bottom: 3px solid var(--oro-viejo);
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+}
+
+@media (max-width: 768px) {
+
+  .hero {
+    min-height: 60vh;
+    background-size: cover !important;
+    background-position: center 35% !important;
+    background-attachment: scroll !important;
+  }
+
+  .hero-card {
+    opacity: 1;
+    animation: none;
+
+    padding: 40px 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+  }
+
+}
+
+
+        .hero-card {
+    background: rgba(26, 21, 18, 0.75);
+    backdrop-filter: blur(2px);
+
+    padding: 120px 80px; /* 🔑 baja pero mantiene impacto */
+    
+    border: 1px solid var(--oro-viejo);
+    text-align: center;
+    max-width: 1000px; /* 🔑 más contenido, menos vacío */
+    
+    box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+
+    display: flex;              /* 🔑 CLAVE */
+    flex-direction: column;     
+    align-items: center;        
+    gap: 20px;                  /* 🔑 ordena espacios internos */
+
+    animation: fadeInUp 1.2s ease-out forwards;
+    opacity: 0;
+}
+
+.hero-quote {
+    font-family: 'MedievalSharp', cursive;
+    font-size: clamp(1.8rem, 4.2vw, 2.6rem);
+    line-height: 1.3;
+    color: var(--oro-viejo);
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 20px;
+    text-shadow: 3px 3px 6px #000, 0 0 20px rgba(0,0,0,0.8);
+}
+
+@media (max-width: 768px) {
+  .hero-quote {
+    font-size: 1.8rem;
+    line-height: 1.35;
+    max-width: 95vw;
+    padding: 16px 15px;
+  }
+}
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+  .hero-card {
+    opacity: 1;        /* 🔑 fuerza visibilidad */
+    animation: none;   /* 🔑 evita fallo en mobile */
+  }
+}
+
+
+
+        .hero-card h2 {
+            font-family: 'MedievalSharp', cursive;
+            font-size: clamp(30px, 5vw, 60px);
+            color: var(--oro-viejo);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            text-shadow: 2px 2px 4px black;
+        }
+
+       @media (max-width: 768px) {
+  .hero-card h2 {
+    font-size: 2rem;     /* 🔑 más controlado que clamp */
+    letter-spacing: 1px;
+    line-height: 1.2;
+  }
+}
+
+        .hero-card p {
+            font-size: 1.4rem;
+            color: var(--texto-pergamino);
+            font-style: italic;
+            max-width: 750px;
+            margin: 0 auto;
+            line-height: 1.4;
+        }
+
+        @media (max-width: 768px) {
+  .hero-card p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+}
+
+.hero-cta-inside {
+  display: inline-block;
+  margin-top: 40px;
+  padding: 16px 40px;
+
+  font-family: 'MedievalSharp', cursive;
+  font-size: 1rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+
+  color: var(--tierra);
+  background: var(--oro-viejo);
+  border: 1px solid var(--oro-viejo);
+
+  text-decoration: none;
+  transition: 0.3s;
+
+  box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+}
+
+        section { padding: 100px 12%; text-align: center; }
+        .section-paper { background-color: var(--piedra-oscura); background-image: url('https://www.transparenttextures.com/patterns/dark-matter.png'); }
+        
+        h3 { font-family: 'MedievalSharp', cursive; font-size: 2.8rem; margin-bottom: 40px; color: var(--oro-viejo); border-bottom: 1px solid var(--oro-viejo); display: inline-block; }
+        
+        .drop-cap::first-letter {
+            font-family: 'MedievalSharp', cursive; font-size: 4.5rem; float: left; margin-right: 15px; color: var(--oro-viejo); background: var(--tierra); padding: 10px 15px; line-height: 0.8; margin-top: 10px;
+        }
+
+        @media (max-width: 768px) {
+
+  section {
+    padding: 60px 20px;   /* 🔑 más controlado */
+  }
+
+  h3 {
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+  }
+
+  .hero {
+    background-size: contain;
+  }
+
+  .drop-cap::first-letter {
+    font-size: 2.5rem;
+    padding: 5px 8px;
+    margin-right: 8px;
+  }
+
+}
+
+/* Para computadoras y pantallas grandes: 2 columnas */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Divide el espacio en 2 columnas iguales */
+    gap: 30px; /* Espacio entre las tarjetas */
+    max-width: 1200px; /* Ajustá esto según qué tan ancho quieras el contenedor */
+    margin: 0 auto;
+    padding: 20px;
+}
+
+
+
+/* Para celulares (pantallas menores a 768px): 1 columna */
+@media (max-width: 768px) {
+    .grid {
+        grid-template-columns: 1fr; /* Una sola tarjeta por fila */
+        gap: 20px;
+    }
+    
+    #galeria-grid {
+        display: flex !important;
+        grid-template-columns: unset !important;
+        gap: 15px !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        scroll-behavior: smooth !important;
+        padding: 20px 0 !important;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    #galeria-grid > * {
+        flex: 0 0 85% !important;
+        width: 85% !important;
+        min-width: 85% !important;
+    }
+    
+    .galeria-controls {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        margin-top: 20px !important;
+        gap: 20px !important;
+    }
+    
+    .galeria-arrow {
+        background: rgba(184, 146, 106, 0.15) !important;
+        border: 2px solid var(--oro-viejo) !important;
+        color: var(--oro-viejo) !important;
+        width: 50px !important;
+        height: 50px !important;
+        border-radius: 8px !important;
+        cursor: pointer !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        font-size: 1.4rem !important;
+        transition: all 0.3s ease !important;
+        font-family: 'MedievalSharp', cursive !important;
+        user-select: none !important;
+    }
+    
+    .galeria-arrow:hover {
+        background: var(--oro-viejo) !important;
+        color: var(--tierra) !important;
+        transform: scale(1.1) !important;
+    }
+}        
+
+@media (max-width: 768px) {
+
+  .grid {
+    padding: 0;   /* 🔑 elimina acumulación */
+  }
+
+  .card {
+    width: 100%;
+    padding: 20px;
+  }
+
+}
+        .btn {
+            display: inline-block; text-decoration: none; font-family: 'MedievalSharp', cursive; padding: 15px 35px;
+            border: 1px solid var(--oro-viejo); color: white; text-transform: uppercase;
+            font-size: 0.9rem; transition: 0.4s; background: var(--musgo-profundo); cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+
+  .btn {
+    display: block;         /* 🔑 ocupa todo el ancho */
+    width: 100%;
+    max-width: 300px;       /* opcional, para que no sea gigante */
+    margin: 10px auto;      /* centrado */
+    padding: 12px 20px;
+    font-size: 0.85rem;
+    text-align: center;
+  }
+
+}
+        .btn:hover { background: var(--oro-viejo); color: var(--tierra); transform: translateY(-3px); }
+
+        @media (max-width: 768px) {
+  .btn:hover {
+    transform: none;
+    background: var(--musgo-profundo);
+    color: white;
+  }
+}
+
+        /* ESTILOS PARA TARJETAS DE ALIANZAS */
+        .alianza-card {
+            background: linear-gradient(135deg, rgba(25, 18, 14, 0.98) 0%, rgba(15, 10, 8, 1) 100%);
+            border: 2px solid var(--oro-viejo);
+            border-radius: 20px;
+            padding: 35px 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            height: auto;
+            min-height: 200px;
+        }
+
+        .alianza-card::before {
+            content: '🔨';
+            position: absolute;
+            top: -30px;
+            left: -30px;
+            font-size: 80px;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+
+        .alianza-card::after {
+            content: attr(data-icon);
+            position: absolute;
+            font-size: 60px;
+            top: 15px;
+            right: 15px;
+            opacity: 0.3;
+            transition: all 0.4s ease;
+        }
+
+        .alianza-card:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 20px 60px rgba(184, 146, 106, 0.3), inset 0 0 30px rgba(184, 146, 106, 0.1);
+            border-color: rgba(184, 146, 106, 0.8);
+        }
+
+        .alianza-card:hover::after {
+            opacity: 0.7;
+            font-size: 70px;
+            transform: rotate(10deg);
+        }
+
+        .alianza-card h4 {
+            font-family: 'MedievalSharp', cursive;
+            font-size: 1.5rem;
+            color: var(--oro-viejo);
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .alianza-card p {
+            color: var(--texto-pergamino);
+            font-size: 0.95rem;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .alianza-card .alianza-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            transition: all 0.4s ease;
+        }
+
+        .alianza-card:hover .alianza-icon {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        @media (max-width: 768px) {
+            .alianza-card {
+                padding: 25px 20px;
+                min-height: 180px;
+                border-radius: 15px;
+            }
+
+            .alianza-card h4 {
+                font-size: 1.2rem;
+            }
+
+            .alianza-card p {
+                font-size: 0.85rem;
+            }
+
+            .alianza-card .alianza-icon {
+                font-size: 2rem;
+            }
+        }
+
+        /* ESTILOS MEJORADOS PARA TARJETAS DE ARCHIVO */
+        .history-item {
+            border-radius: 16px !important;
+            border: 2px solid var(--oro-viejo) !important;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+            overflow: hidden !important;
+        }
+
+        .history-item:hover {
+            transform: translateY(-10px) scale(1.02) !important;
+            box-shadow: 0 25px 60px rgba(184, 146, 106, 0.25), inset 0 0 20px rgba(184, 146, 106, 0.05) !important;
+            border-color: rgba(184, 146, 106, 0.9) !important;
+        }
+
+        @media (max-width: 768px) {
+            .history-item {
+                border-radius: 12px !important;
+            }
+
+            .history-item:hover {
+                transform: scale(0.98) !important;
+                box-shadow: 0 10px 30px rgba(184, 146, 106, 0.15) !important;
+            }
+        }
+
+        .window-parallax {
+            width: 100%;
+            height: 900px;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            border-top: 2px solid var(--oro-viejo);
+            border-bottom: 2px solid var(--oro-viejo);
+            margin: 0px 0;
+        }
+
+        @media (max-width: 768px) {
+
+  .window-parallax {
+    height: 300px;                  /* 🔑 altura adaptable */
+    background-attachment: scroll;  /* 🔑 desactiva parallax */
+  }
+
+}
+
+        .quote-box { font-size: 1.6rem; font-style: italic; max-width: 800px; margin: 40px auto; color: var(--oro-viejo); }
+        .loading-msg { color: var(--oro-viejo); font-style: italic; padding: 40px; opacity: 0.7; }
+
+        footer { padding: 150px 10% 100px; background: #110f0f; color: #6d5b4e; border-top: 3px solid var(--oro-viejo); }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 50px; text-align: left; margin-bottom: 120px; }
+        .footer-col h4 { color: var(--oro-viejo); font-family: 'MedievalSharp'; margin-bottom: 20px; text-transform: uppercase; }
+        .footer-col ul { list-style: none; }
+        .footer-col a { color: #8d6e63; text-decoration: none; transition: 0.3s; }
+        .footer-col a:hover { color: var(--oro-viejo); padding-left: 5px; }
+
+        @media (max-width: 768px) {
+
+  .quote-box {
+    font-size: 1.1rem;
+    max-width: 100%;
+    padding: 0 10px;
+  }
+
+  .loading-msg {
+    padding: 20px;
+    font-size: 0.9rem;
+  }
+
+  footer {
+    padding: 60px 20px 40px;   /* 🔑 ajuste fuerte */
+    text-align: center;
+  }
+
+  .footer-grid {
+    gap: 30px;
+    margin-bottom: 40px;
+    text-align: center;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .footer-col h4 {
+    font-size: 1rem;
+  }
+
+  .footer-col a {
+    font-size: 0.9rem;
+  }
+
+}
+
+        /* --- Mejoras de Impacto Visual --- */
+        .organic-card {
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease !important;
+        }
+        .organic-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(184, 146, 106, 0.4);
+            border-color: var(--oro-viejo) !important;
+        }
+        .organic-card:hover img {
+            opacity: 1 !important;
+        }
+
+        .alianza-item {
+            transition: all 0.3s ease;
+            border: 1px solid rgba(184, 146, 106, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        .alianza-item:hover {
+            background: rgba(184, 146, 106, 0.2) !important;
+            border-color: var(--oro-viejo) !important;
+            box-shadow: 0 0 20px rgba(184, 146, 106, 0.4);
+            transform: translateX(10px);
+        }
+
+        @media (max-width: 768px) {
+
+  .organic-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .organic-card:active {
+  transform: scale(0.98);
+}
+
+.alianza-item:active {
+  transform: scale(0.97);
+}
+  }
+
+@media (max-width: 768px) {
+  .hero {
+    background-position: center 30% !important;
+    background-attachment: scroll !important;
+    background-size: cover !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .footer-grid {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-col {
+    width: 100%;
+    text-align: center !important;
+  }
+}
+    </style>
+</head>
+<body>
+
+    <nav id="mainNav">
+        <h1>Antonio FUEGO Moretti</h1>
+        <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">
+            <i class="fas fa-bars"></i>
+        </button>
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="cursos.html">Cursos</a></li>
+            <li><a href="descargables.html">Mediateca</a></li>
+            <li><a href="historico.html">Crónicas</a></li>
+            <li><a href="amigas.html">Alianzas</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-card">
+            <h2>Sustentabilidad y conciencia</h2>
+            <p> Transformando el hábitat a través de la Permacultura, la Bioconstrucción, las Ecoaldeas y la Bioeconomía.</p>
+                
+        <a href="https://wa.me/5493489576852" class="hero-cta-inside">
+        Contactar por WhatsApp
+    </a>
+</div>
+    </header>
+
+    <main>
+        <section id="manifiesto" class="section-paper" style="background-color: #110f0f; background-image: none;">
+            <h3 style="border-bottom-color: var(--oro-viejo);">Antonio "FUEGO" Moretti</h3>
+            
+            <div style="display: flex; align-items: center; gap: 40px; flex-wrap: wrap; text-align: left; max-width: 1000px; margin: 0 auto;">
+                <div style="flex: 1; min-width: 280px; display: flex; justify-content: center;">
+                    <img src="cara.jpg" alt="Retrato de Antonio Moretti" loading="lazy"
+                         style="width: 100%; max-width: 320px; border: 3px solid var(--oro-viejo); box-shadow: 0 10px 25px rgba(0,0,0,0.8); filter: sepia(0.2);">
+                </div>
+                <div style="flex: 2; min-width: 300px;">
+    <p class="drop-cap" style="color: var(--texto-pergamino); margin-bottom: 25px; text-align: justify;">
+        Trabajo hace 40 años en la Universidad Tecnológica Nacional Facultad Regional Delta de Argentina, y paralelamente he visitado países de Latinoamérica y Europa, brindando conferencias, talleres, cursos, preparando proyectos ambientales y gerenciales, integrando saberes ancestrales con conocimientos académicos.
+    </p>
+
+    <p style="color: var(--texto-pergamino);margin-bottom: 25px; text-align: justify;">
+        Graduado en 1999 como ingeniero en Sistemas de Información UTN FRD Argentina, en 2020 como Licenciado en información ambiental UNLu Argentina, en 2024 como Licenciado en Permacultura UFLP México, posgradué en 2004 como Especialista en Docencia Universitaria UTN FRD Argentina, en 2018 Especialista en Ingenieria Ambiental UTN FRD Argentina, en 2020 Especialista en Ingenieria Gerencial UTN FRD Argentina. 
+    </p>
+
+<p style="text-align: justify; color: var(--texto-pergamino); margin-bottom: 25px;">
+        Empecé como ayudante alumno en 1987 en la asignatura computación y desde 1989 hasta la actualidad en la asignatura sistemas de representación, como ayudante alumno, ayudante graduado, jefe de trabajos prácticos y últimamente como profesor.
+    </p>
+
+    <p style="text-align: justify; color: var(--texto-pergamino); margin-bottom: 25px;">
+Sé que existe un mundo feliz, armónico, basado en los principios éticos y de diseño de la permacultura, las bioconstrucciones que son eficientes y ecológicas, con sus diseños basados en Geometría Sagrada, las energías limpias, y la regeneración ambiental.
+    </p>
+
+</div>
+            </div>
+        </section>
+
+
+<section id="video-presentacion" style="background-color: #000; border-top: 1px solid var(--oro-viejo); margin: 0; padding: 60px 0; text-align: center;">
+    
+    <div style="max-width: 900px; margin: 0 auto; padding: 0 20px;">
+
+        <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; box-shadow: 0 0 30px rgba(0,0,0,0.5);">
+            
+            <iframe 
+                src="https://www.youtube.com/embed/kTMpdQm8lX0" 
+                title="Teaser Fuego 2" 
+                loading="lazy"
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+                style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;">
+            </iframe>
+
+        </div>
+    </div>
+</section>
+        
+
+        <div class="pattern-divider" style="height: 60px; background-color: var(--tierra); border-top: 2px solid var(--oro-viejo); border-bottom: 2px solid var(--oro-viejo); position: relative; overflow: hidden;">
+    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
+                background-image: url('data:image/svg+xml,%3Csvg width%3D%2260%22 height%3D%2260%22 viewBox%3D%220 0 60 60%22 xmlns%3D%22http://www.w3.org/2000/svg%22%3E%3Cpath d%3D%22M30 0C13.431 0 0 13.431 0 30s13.431 30 30 30 30-13.431 30-30S46.569 0 30 0zm0 57.143C15.012 57.143 2.857 44.988 2.857 30 2.857 15.012 15.012 2.857 30 2.857s27.143 12.155 27.143 27.143c0 14.988-12.155 27.143-27.143 27.143zM30 6C16.745 6 6 16.745 6 30s10.745 24 24 24 24-10.745 24-24S43.255 6 30 6zm0 45.143C18.326 51.143 8.857 41.674 8.857 30S18.326 8.857 30 8.857 51.143 18.326 51.143 30 41.674 51.143 30 51.143zM30 12C20.059 12 12 20.059 12 30s8.059 18 18 18 18-8.059 18-18-8.059-18-18-18zm0 33.143C21.631 45.143 14.857 38.369 14.857 30 14.857 21.631 21.631 14.857 30 14.857 38.369 14.857 45.143 21.631 45.143 30 45.143 38.369 38.369 45.143 30 45.143zM30 18C23.373 18 18 23.373 18 30s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm0 21.143C24.939 39.143 20.857 35.061 20.857 30S24.939 20.857 30 20.857 39.143 24.939 39.143 30s-4.082 9.143-9.143 9.143zM30 24C26.686 24 24 26.686 24 30s2.686 6 6 6 6-2.686 6-6-2.686-6-6-6zm0 9.143C28.242 33.143 26.857 31.758 26.857 30c0-1.758 1.385-3.143 3.143-3.143 1.758 0 3.143 1.385 3.143 3.143 0 1.758-1.385 3.143-3.143 3.143z%22 fill%3D%22%23b8926a%22 fill-opacity%3D%220.1%22/%3E%3C/svg%3E');
+                background-repeat: repeat;
+                background-position: center;
+                background-size: contain;
+                opacity: 0.8;">
+    </div>
+</div>
+
+        <section id="Historico" style="background-color: var(--piedra-oscura); background-image: url('https://www.transparenttextures.com/patterns/natural-paper.png');">  
+            <h3>Crónicas y archivo</h3>
+            <div style="position: relative;">
+                <div class="grid" id="galeria-grid" style="position: relative;">
+                    <p class="loading-msg">Cargando registros...</p>
+                </div>
+            </div>
+            <div style="margin-top: 50px;">
+                <a href="historico.html" class="btn">Explorar Histórico</a>
+            </div>
+            
+        </section>
+
+        
+
+        <div class="window-parallax" style="background-image: url('foto2.png');"></div>
+
+        <div class="pattern-divider" style="height: 60px; background-color: var(--tierra); border-top: 2px solid var(--oro-viejo); border-bottom: 2px solid var(--oro-viejo); position: relative; overflow: hidden;">
+    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
+                background-image: url('data:image/svg+xml,%3Csvg width%3D%2260%22 height%3D%2260%22 viewBox%3D%220 0 60 60%22 xmlns%3D%22http://www.w3.org/2000/svg%22%3E%3Cpath d%3D%22M30 0C13.431 0 0 13.431 0 30s13.431 30 30 30 30-13.431 30-30S46.569 0 30 0zm0 57.143C15.012 57.143 2.857 44.988 2.857 30 2.857 15.012 15.012 2.857 30 2.857s27.143 12.155 27.143 27.143c0 14.988-12.155 27.143-27.143 27.143zM30 6C16.745 6 6 16.745 6 30s10.745 24 24 24 24-10.745 24-24S43.255 6 30 6zm0 45.143C18.326 51.143 8.857 41.674 8.857 30S18.326 8.857 30 8.857 51.143 18.326 51.143 30 41.674 51.143 30 51.143zM30 12C20.059 12 12 20.059 12 30s8.059 18 18 18 18-8.059 18-18-8.059-18-18-18zm0 33.143C21.631 45.143 14.857 38.369 14.857 30 14.857 21.631 21.631 14.857 30 14.857 38.369 14.857 45.143 21.631 45.143 30 45.143 38.369 38.369 45.143 30 45.143zM30 18C23.373 18 18 23.373 18 30s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm0 21.143C24.939 39.143 20.857 35.061 20.857 30S24.939 20.857 30 20.857 39.143 24.939 39.143 30s-4.082 9.143-9.143 9.143zM30 24C26.686 24 24 26.686 24 30s2.686 6 6 6 6-2.686 6-6-2.686-6-6-6zm0 9.143C28.242 33.143 26.857 31.758 26.857 30c0-1.758 1.385-3.143 3.143-3.143 1.758 0 3.143 1.385 3.143 3.143 0 1.758-1.385 3.143-3.143 3.143z%22 fill%3D%22%23b8926a%22 fill-opacity%3D%220.1%22/%3E%3C/svg%3E');
+                background-repeat: repeat;
+                background-position: center;
+                background-size: contain;
+                opacity: 0.8;">
+    </div>
+</div>
+
+        <section id="cursos" class="section-paper" style="border-top: none; margin-top: 0;">
+    <h3>Formate con nosotros</h3>
+    <div style="max-width: 850px; margin: 0 auto; text-align: justify; color: var(--texto-pergamino);">
+        
+        <p class="drop-cap" style="font-size: 1.2rem; margin-bottom: 25px; text-indent: 0px;">
+            Brindamos formación técnica y práctica en bioconstrucción, pensada para quienes desean desarrollar autonomía real en la creación de su propio hábitat. Nuestros cursos integran saberes que van desde el uso consciente de materiales naturales —como tierra, cal, fibras vegetales y madera— hasta estrategias avanzadas de diseño bioclimático, eficiencia energética y planificación sustentable del espacio. Cada propuesta formativa articula teoría sólida con aplicación concreta, permitiendo comprender no solo el “cómo”, sino también el “por qué” de cada decisión constructiva.
+        </p>
+
+        <p style="font-size: 1.2rem; margin-bottom: 25px; text-indent: 30px;">
+            La formación está respaldada por una trayectoria académica interdisciplinaria que combina ingeniería, gestión ambiental y permacultura, junto con décadas de experiencia en docencia y transmisión de conocimientos. Este recorrido permite abordar la bioconstrucción desde una perspectiva rigurosa, pero a la vez accesible, conectando fundamentos técnicos con una visión más amplia de regeneración ambiental y diseño consciente.
+        </p>
+
+        <p style="font-size: 1.2rem; margin-bottom: 25px; text-indent: 30px;">
+            Nuestros talleres están orientados a personas que buscan mucho más que aprender una técnica: apuntan a quienes desean transformar su forma de habitar, reducir su impacto ambiental y participar activamente en la construcción de entornos más armónicos y resilientes.
+        </p>
+
+        <p style="font-size: 1.2rem; margin-bottom: 40px; text-indent: 30px;">
+            Si estás listo para dar ese paso, te invitamos a formar parte de esta experiencia y comenzar a construir con sentido.
+        </p>
+
+        <div style="text-align: center;">
+            <p style="font-family: 'MedievalSharp', cursive; font-size: 1.4rem;">
+                <a href="cursos.html" style="color: var(--oro-viejo); text-decoration: none; border-bottom: 1px solid var(--oro-viejo); transition: 0.3s;">
+                    Explorar el registro completo de formación académica
+                </a>
+            </p>
+        </div>
+    </div>
+</section>
+
+        <div class="window-parallax" style="background-image: url('foto3.png');"></div>
+
+       <section id="descargables" class="section-paper" style="border-top: none; margin-top: 0;">
+    <h3>Material descargable</h3>
+    <div style="max-width: 850px; margin: 0 auto; text-align: justify; color: var(--texto-pergamino);">
+        
+        <p class="drop-cap" style="font-size: 1.2rem; margin-bottom: 25px; text-indent: 0px;">
+Ponemos a disposición una biblioteca abierta de conocimiento orientada a la práctica, el estudio y la experimentación en bioconstrucción. Este espacio reúne materiales organizados con criterio técnico y pedagógico, pensados para facilitar procesos de aprendizaje autónomo, profundización conceptual y aplicación concreta en territorio.        </p>
+
+        <p style="font-size: 1.2rem; margin-bottom: 25px; text-indent: 30px;">
+Compartimos registros técnicos, manuales de bioconstrucción y guías prácticas para la soberanía del hábitat. Nuestra biblioteca está abierta para quienes buscan transformar la materia elemental en refugios vivos, integrando principios de eficiencia, diseño consciente y regeneración ambiental.        </p>
+
+        <p style="font-size: 1.2rem; margin-bottom: 25px; text-indent: 30px;">
+El acceso es libre porque entendemos el conocimiento como una herramienta de transformación. Aquí cada recurso funciona como punto de partida para explorar, adaptar y construir con sentido, fortaleciendo la capacidad de diseñar espacios habitables más equilibrados, resilientes y en diálogo con el entorno.        </p>
+
+        
+
+        <div style="text-align: center;">
+            <p style="font-family: 'MedievalSharp', cursive; font-size: 1.4rem;">
+                <a href="cursos.html" style="color: var(--oro-viejo); text-decoration: none; border-bottom: 1px solid var(--oro-viejo); transition: 0.3s;">
+                    Explorar biblioteca de materiales descargables
+                </a>
+            </p>
+        </div>
+    </div>
+</section>
+
+        <div style="width: 100%; height: 250px; border-top: 2px solid var(--oro-viejo); border-bottom: 2px solid var(--oro-viejo); overflow: hidden; position: relative; background-color: var(--barro-seco);">
+            <img src="separador_bioconstruccion.jpg" alt="Separador visual de bioconstrucción" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.8;">
+        </div>
+
+        <section id="alianzas" class="section-paper" style="border: none !important; margin: 0 !important; text-align: center;">
+    <h3>Alianzas</h3>
+    
+    <div id="amigas-grid" class="grid">
+        <p class="loading-msg">Cargando alianzas...</p>
+    </div>
+    
+    <a href="amigas.html" class="btn" style="margin-top: 40px; display: inline-block;">Ver Todas</a>
+</section>
+
+       <section style="padding: 10px 20px; 
+                
+                /* LA SOLUCIÓN: Usar la imagen que guardaste localmente */
+                background-image: url('madera-vieja.jpg'); 
+                
+                /* Configuración para que la imagen ocupe todo el ancho sin deformarse */
+                background-size: cover;
+                background-position: center;
+                background-repeat: no-repeat;
+                
+                /* Mantenemos Multiply para integrar la textura de madera gastada con el color base */
+                background-blend-mode: multiply;
+                
+                /* Color base para que la imagen no sea muy clara */
+                background-color: #2a241e;
+
+                border: none; margin: 0; display: flex; justify-content: center; align-items: center; text-align: center; position: relative;">
+
+    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; box-shadow: inset 0 0 100px #000; pointer-events: none;"></div>
+    
+    <div style="max-width: 900px; margin: 0 auto; position: relative; z-index: 1;">
+        <p class="hero-quote">
+            Construir con la tierra es recordar el futuro de nuestra soberanía
+        </p>
+    </div>
+
+</section>
+
+<section id="contacto-redes" style="background-color: var(--tierra); padding: 60px 12%; border-top: 1px solid rgba(184,146,106,0.2);">
+    <h3 style="font-size: 2rem; margin-bottom: 30px;">Canales de Comunicación</h3>
+    
+    <div style="display: flex; flex-direction: column; gap: 15px; max-width: 400px; margin: 0 auto;">
+        
+        <a href="https://www.youtube.com/@colomoretti" target="_blank" 
+           style="display: flex; align-items: center; gap: 20px; padding: 15px 25px; background: var(--piedra-oscura); border: 1px solid var(--oro-viejo); text-decoration: none; color: var(--texto-pergamino); transition: 0.3s; box-shadow: 4px 4px 0px var(--oro-viejo);">
+            <svg style="width: 30px; fill: var(--oro-viejo);" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            <span style="font-family: 'MedievalSharp', cursive; font-size: 1.2rem; letter-spacing: 1px;">YOUTUBE</span>
+        </a>
+
+        <a href="https://www.instagram.com/fuegomoretti/" target="_blank" 
+           style="display: flex; align-items: center; gap: 20px; padding: 15px 25px; background: var(--piedra-oscura); border: 1px solid var(--oro-viejo); text-decoration: none; color: var(--texto-pergamino); transition: 0.3s; box-shadow: 4px 4px 0px var(--oro-viejo);">
+            <svg style="width: 30px; fill: var(--oro-viejo);" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.334 3.608 1.31.975.975 1.247 2.242 1.31 3.608.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.334 2.633-1.31 3.608-.975.975-2.242 1.247-3.608 1.31-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.334-3.608-1.31-.975-.975-1.247-2.242-1.31-3.608-.058-1.266-.07-1.646-.07-4.85s.012-3.584.07-4.85c.062-1.366.334-2.633 1.31-3.608.975-.975 2.242-1.247 3.608-1.31 1.266-.058 1.646-.07 4.85-.07M12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.668-.072-4.948-.2-4.358-2.618-6.78-6.98-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg>
+            <span style="font-family: 'MedievalSharp', cursive; font-size: 1.2rem; letter-spacing: 1px;">INSTAGRAM</span>
+        </a>
+
+        <a href="https://www.facebook.com/antoniocolomoretti" target="_blank" 
+           style="display: flex; align-items: center; gap: 20px; padding: 15px 25px; background: var(--piedra-oscura); border: 1px solid var(--oro-viejo); text-decoration: none; color: var(--texto-pergamino); transition: 0.3s; box-shadow: 4px 4px 0px var(--oro-viejo);">
+            <svg style="width: 30px; fill: var(--oro-viejo);" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            <span style="font-family: 'MedievalSharp', cursive; font-size: 1.2rem; letter-spacing: 1px;">FACEBOOK</span>
+        </a>
+
+        <a href="https://wa.me/5493489576852" target="_blank" 
+           style="display: flex; align-items: center; gap: 20px; padding: 15px 25px; background: var(--piedra-oscura); border: 1px solid var(--oro-viejo); text-decoration: none; color: var(--texto-pergamino); transition: 0.3s; box-shadow: 4px 4px 0px var(--oro-viejo);">
+            <svg style="width: 30px; fill: var(--oro-viejo);" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            <span style="font-family: 'MedievalSharp', cursive; font-size: 1.2rem; letter-spacing: 1px;">WHATSAPP</span>
+        </a>
+
+    </div>
+</section>
+
+       <section id="suscripcion" style="background-color: #110f0f; border-top: 2px solid var(--oro-viejo); border-bottom: 2px solid var(--oro-viejo); padding: 80px 20px; text-align: center;">
+    
+    <h3 style="color: var(--oro-viejo); margin-bottom: 20px;">Unirte a la comunidad</h3>
+    
+    <div class="quote-box" style="font-size: 1.2rem; margin-bottom: 30px; color: var(--texto-pergamino);">
+        Recibí crónicas sobre bioconstrucción y recursos para el hábitat soberano.
+    </div>
+
+    <form id="form-suscripcion" style="max-width: 500px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px;">
+        
+        <input type="email" id="email-input" name="email" placeholder="Tu correo electrónico" required 
+               style="padding: 15px; background: var(--tierra); border: 1px solid var(--oro-viejo); color: var(--texto-pergamino); font-family: 'Crimson Pro', serif; outline: none;">
+        
+        <button type="submit" class="btn" style="width: 100%; letter-spacing: 2px; cursor: pointer;">
+            SUSCRIBIRME
+        </button>
+    </form>
+
+    <script>
+        document.getElementById('form-suscripcion').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email-input').value;
+            const btn = e.target.querySelector('button');
+            btn.innerText = "ENVIANDO...";
+            btn.disabled = true;
+
+            fetch("https://formsubmit.co/ajax/antonio.moretti@gmail.com", {
+                method: "POST",
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    email: email,
+                    _subject: "¡Nuevo suscripto al Feudo!"
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                alert("¡Gracias por unirte al Feudo! Antonio ha sido notificado.");
+                e.target.reset();
+                btn.innerText = "SUSCRIBIRME";
+                btn.disabled = false;
+            })
+            .catch(error => {
+                alert("Hubo un error. Por favor, intentá de nuevo.");
+                btn.innerText = "SUSCRIBIRME";
+                btn.disabled = false;
+            });
+        });
+    </script>
+</section>
+    </main>
+
+   <footer style="padding: 60px 20px; background-color: #110f0f; border-top: 2px solid var(--oro-viejo);">
+    <div class="footer-grid" style="max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 30px;">
+        
+        <div class="footer-col" style="flex: 1; min-width: 250px;">
+            <h4>Antonio FUEGO Moretti</h4>
+            <p>Laboratorio de Bio-Construcción y Permacultura.</p>
+        </div>
+
+        <div class="footer-col" style="flex: 1; min-width: 200px; text-align: center;">
+            <h4>Navegación</h4>
+            <ul style="list-style: none; padding: 0; display: inline-block; text-align: left;">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="cursos.html">Cursos</a></li>
+                <li><a href="descargables.html">Descargables</a></li>
+                <li><a href="historico.html">Trayectoria</a></li>
+                <li><a href="amigas.html">Alianzas</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col" style="flex: 1; min-width: 200px; text-align: right;">
+            <h4>Contacto</h4>
+            <ul style="list-style: none; padding: 0; margin: 0; display: inline-block; text-align: left;">
+                <li style="margin-bottom: 12px;">
+                    <a href="https://www.facebook.com/antoniocolomoretti" target="_blank" style="color: var(--texto-pergamino); text-decoration: none; display: flex; align-items: center; gap: 10px;">
+                        <i class="fab fa-facebook-f" style="width: 20px; color: var(--oro-viejo);"></i> 
+                        <span>Facebook</span>
+                    </a>
+                </li>
+                <li style="margin-bottom: 12px;">
+                    <a href="https://www.instagram.com/fuegomoretti/" target="_blank" style="color: var(--texto-pergamino); text-decoration: none; display: flex; align-items: center; gap: 10px;">
+                        <i class="fab fa-instagram" style="width: 20px; color: var(--oro-viejo);"></i> 
+                        <span>Instagram</span>
+                    </a>
+                </li>
+                <li style="margin-bottom: 12px;">
+                    <a href="https://www.youtube.com/@colomoretti" target="_blank" style="color: var(--texto-pergamino); text-decoration: none; display: flex; align-items: center; gap: 10px;">
+                        <i class="fab fa-youtube" style="width: 20px; color: var(--oro-viejo);"></i> 
+                        <span>YouTube</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+    </div> 
+
+    <div style="width: 100%; text-align: center; color: #3e322b; letter-spacing: 3px; font-size: 0.8rem; padding-top: 50px; padding-bottom: 20px; border-top: 1px solid rgba(184, 146, 106, 0.1); margin-top: 40px;">
+        ANNO MMXXVI · TODOS LOS DERECHOS RESERVADOS 
+    </div>
+</footer>
+
+    <div id="modalCarrusel" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.95); z-index:9999; justify-content:center; align-items:center;">
+        <span onclick="cerrarCarrusel()" style="position:absolute; top:20px; right:30px; color:white; font-size:40px; cursor:pointer;">&times;</span>
+        <div id="modalCarruselContent" style="width:100%; display:flex; justify-content:center; align-items:center;"></div>
+    </div>
+
+    <script>
+      const navToggle = document.querySelector('.nav-toggle');
+      const mainNav = document.getElementById('mainNav');
+      if (navToggle && mainNav) {
+        navToggle.addEventListener('click', function() {
+          const expanded = this.getAttribute('aria-expanded') === 'true';
+          this.setAttribute('aria-expanded', String(!expanded));
+          const icon = this.querySelector('i');
+          if (icon) {
+            icon.classList.toggle('fa-bars', expanded);
+            icon.classList.toggle('fa-times', !expanded);
+          }
+          mainNav.classList.toggle('nav-open', !expanded);
+        });
+
+        window.addEventListener('resize', function() {
+          if (window.innerWidth > 768) {
+            mainNav.classList.remove('nav-open');
+            navToggle.setAttribute('aria-expanded', 'false');
+            const icon = navToggle.querySelector('i');
+            if (icon) {
+              icon.classList.add('fa-bars');
+              icon.classList.remove('fa-times');
+            }
+          }
+        });
+      }
+
+      const galeriaGrid = document.getElementById('galeria-grid');
+
+      if (galeriaGrid) {
+        // Mantener solo el scroll horizontal nativo en móvil.
+      }
+
+    </script>
+
+    <script>
+        const SHEET_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQK0setXOdOZMMtqO9JnUUl1MxdJxt-ZfBrxUUKBZ_MBPHL9VKApHiO4h0o0wsRnKoNILtMYfNQVbvn/pub?output=csv';
+
+        function parseCSV(text) {
+            const rows = [];
+            const lines = text.split('\n');
+            for (const line of lines) {
+                if (!line.trim()) continue;
+                const cols = [];
+                let current = '';
+                let inQuotes = false;
+                for (let i = 0; i < line.length; i++) {
+                    const ch = line[i];
+                    if (ch === '"') inQuotes = !inQuotes;
+                    else if (ch === ',' && !inQuotes) {
+                        cols.push(current.trim());
+                        current = '';
+                    } else current += ch;
+                }
+                cols.push(current.trim());
+                rows.push(cols);
+            }
+            return rows;
+        }
+
+        async function init() {
+            try {
+                const res = await fetch(SHEET_CSV);
+                const text = await res.text();
+                const rows = parseCSV(text);
+                const data = rows.slice(1).filter(r => r[0]);
+                const reversed = [...data].reverse();
+
+                renderItems(reversed, 'Historico', 'galeria-grid', 9);
+                renderItems(reversed, 'Amigas', 'amigas-grid', 9);
+            } catch (e) {
+                console.error("Error cargando Sheets:", e);
+            }
+        }
+
+       function renderItems(items, filterName, containerId, limit) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+
+    const filtered = items.filter(row => row[0] && row[0].trim().toLowerCase() === filterName.toLowerCase()).slice(0, limit);
+    
+    if (filtered.length === 0) {
+        container.innerHTML = `<p style="text-align:center; color:var(--oro-viejo); padding:40px;">Próximamente...</p>`;
+        return;
+    }
+
+    container.innerHTML = '';
+    container.style.display = 'grid';
+    container.style.gridTemplateColumns = 'repeat(auto-fill, minmax(320px, 1fr))';
+    container.style.gap = '25px';
+
+    filtered.forEach(row => {
+        const titulo = row[1] || "Sin Título";
+        const desc   = row[2] || "";
+        
+        // --- LIMPIEZA DE MEDIA (COL 3) ---
+        const rawMedia = (row[3] || "").trim();
+        const mediaArray = rawMedia.split(/[\s,]+/).filter(link => link.length > 5);
+        const urlMedia = mediaArray.length > 0 ? mediaArray[0] : "";
+
+        // --- LIMPIEZA DE LINK (COL 4) ---
+        let linkFinal = (row[3] || "").trim();
+        // Si es un punto o vacío, desactivamos el clic
+        if (linkFinal === "." || linkFinal === "" || linkFinal === "#") {
+            linkFinal = null;
+        } else {
+            linkFinal = linkFinal.replace(/\s/g, ''); 
+            if (!linkFinal.startsWith('http')) linkFinal = 'https://' + linkFinal;
+        }
+
+        const vidMatch = urlMedia.match(/(?:v=|\/embed\/|youtu\.be\/)([^&?\/]+)/);
+        const esYT = !!vidMatch;
+        const esImagen = urlMedia.match(/\.(jpeg|jpg|gif|png|webp|avif)/i) || urlMedia.includes("ibb.co");
+
+        const card = document.createElement('article');
+        
+        // Detectar si es tarjeta de Alianzas para estilos especiales
+        const isAlianza = filterName.toLowerCase() === 'amigas';
+        const iconoSello = '🔨';
+        
+        if (isAlianza) {
+            card.className = 'alianza-card';
+            card.setAttribute('data-icon', iconoSello);
+        } else {
+            card.className = 'history-item';
+        }
+        
+        if (!isAlianza) {
+            Object.assign(card.style, {
+                height: '520px',
+                backgroundColor: '#2d241e',
+                display: 'flex',
+                flexDirection: 'column',
+                position: 'relative'
+            });
+        }
+
+        if (esYT) {
+            const vidId = vidMatch[1];
+            card.innerHTML = `
+                <div style="width:100%; height:280px; flex-shrink:0; background:#000; position:relative; z-index:5;">
+                    <iframe src="https://www.youtube.com/embed/${vidId}" title="Video de YouTube: ${titulo}" loading="lazy" style="width:100%; height:100%; border:0;" allowfullscreen></iframe>
+                </div>
+                <div class="btn-trigger" style="flex-grow:1; padding:25px; background:rgba(0,0,0,0.4); cursor:${linkFinal ? 'pointer' : 'default'}; display:flex; flex-direction:column; z-index:10;">
+                    <h4 style="font-family:'MedievalSharp'; color:var(--oro-quemado); font-size:1.6rem; margin:0;">${titulo}</h4>
+                    <p style="color:var(--texto-pergamino); margin-top:12px; font-size:0.95rem; line-height:1.4;">${desc}</p>
+                    ${linkFinal ? `<span style="color:var(--oro-viejo); margin-top:auto; font-size:0.85rem; font-family:'MedievalSharp'; border-top:1px solid rgba(184,146,106,0.1); padding-top:12px;">VER CRÓNICA ↗</span>` : ''}
+                </div>`;
+        } else if (esImagen) {
+            card.innerHTML = `
+                <div class="btn-trigger" style="width:100%; height:100%; cursor:${linkFinal ? 'pointer' : 'default'}; position:relative; z-index:10;">
+                    <img src="${urlMedia}" alt="${titulo || 'Imagen de crónica'}" loading="lazy" style="width:100%; height:100%; object-fit:cover; position:absolute; top:0; left:0; z-index:1;">
+                    <div style="position:absolute; inset:0; background:linear-gradient(to bottom, transparent 30%, rgba(0,0,0,0.95) 95%); z-index:2;"></div>
+                    <div style="position:absolute; bottom:0; padding:30px; z-index:3; width:100%;">
+                        <h4 style="font-family:'MedievalSharp'; color:var(--oro-quemado); font-size:2rem; margin:0;">${titulo}</h4>
+                        <p style="color:var(--texto-pergamino); margin-top:10px; font-size:1.1rem;">${desc}</p>
+                    </div>
+                </div>`;
+        } else {
+            if (isAlianza) {
+                card.innerHTML = `
+                    <div class="alianza-icon">🔨</div>
+                    <h4>${titulo}</h4>
+                    <p>${desc}</p>
+                    ${linkFinal ? `<span style="margin-top:15px; color:var(--oro-viejo); font-size:0.85rem; font-family:'MedievalSharp'; border-top:1px solid rgba(184,146,106,0.3); padding-top:10px; display:inline-block;">CONOCER ↗</span>` : ''}
+                `;
+            } else {
+                card.innerHTML = `
+                    <div class="btn-trigger" style="flex-grow:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:40px; text-align:center; cursor:${linkFinal ? 'pointer' : 'default'}; z-index:10;">
+                        <h4 style="font-family:'MedievalSharp'; color:var(--oro-quemado); font-size:2.3rem; margin-bottom:15px;">${titulo}</h4>
+                        <p style="color:var(--texto-pergamino); font-size:1.2rem;">${desc}</p>
+                        ${linkFinal ? `<div style="margin-top:30px; color:var(--oro-viejo); border-top:1px solid var(--oro-viejo); padding-top:15px; width:60%; font-family:'MedievalSharp';">EXPLORAR ↗</div>` : ''}
+                    </div>
+                `;
+            }
+        }
+
+        // --- MANEJO DE CLICKS SEGÚN TIPO DE TARJETA ---
+        if (isAlianza && linkFinal) {
+            card.addEventListener('click', function(e) {
+                const a = document.createElement('a');
+                a.href = linkFinal;
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+            });
+        } else {
+            const targetArea = card.querySelector('.btn-trigger');
+            if (targetArea && linkFinal) {
+                targetArea.addEventListener('click', function(e) {
+                    const a = document.createElement('a');
+                    a.href = linkFinal;
+                    a.target = '_blank';
+                    a.rel = 'noopener noreferrer';
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                });
+            }
+        }   
+
+        container.appendChild(card);
+    });
+}
+
+        function abrirCarrusel(linksStr) {
+            const links = linksStr.split(',');
+            const content = document.getElementById('modalCarruselContent');
+            const link = links[0];
+            if (link.includes('youtube.com') || link.includes('youtu.be')) {
+                const vidId = link.match(/(?:v=|\/embed\/|youtu\.be\/)([^&?\/]+)/)[1];
+                content.innerHTML = `<iframe width="80%" height="500px" src="https://www.youtube.com/embed/${vidId}" title="Reproductor de video" loading="lazy" frameborder="0" allowfullscreen></iframe>`;
+            } else {
+                content.innerHTML = `<img src="${link}" alt="Imagen de crónica" loading="lazy" style="max-width:90%; max-height:90vh;">`;
+            }
+            document.getElementById('modalCarrusel').style.display = 'flex';
+        }
+
+        function cerrarCarrusel() { document.getElementById('modalCarrusel').style.display = 'none'; }
+
+        window.onload = init;
+    </script>
+</body>
+</html>

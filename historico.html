@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crónicas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,700;1,400&family=MedievalSharp&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --oro-viejo: #b8926a; 
+            --oro-quemado: #c5a059; 
+            --tierra: #1a1512; 
+            --piedra-oscura: #2d241e; 
+            --texto-pergamino: #d7ccc8;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { color: var(--texto-pergamino); background-color: var(--tierra); font-family: 'Crimson Pro', serif; line-height: 1.6; overflow-x: hidden; }
+
+        /* NAV UNIFICADO */
+        nav {
+            position: fixed; width: 100%; top: 0; display: flex; justify-content: space-between;
+            padding: 20px 5%; background: rgba(26, 21, 18, 0.95); border-bottom: 2px solid var(--oro-viejo); z-index: 1000; align-items: center;
+            backdrop-filter: blur(10px);
+        }
+        nav h1 { font-family: 'MedievalSharp'; color: var(--oro-quemado); font-size: 1.6rem; }
+        nav ul { display: flex; list-style: none; gap: 30px; }
+        nav a { text-decoration: none; color: var(--texto-pergamino); font-family: 'MedievalSharp'; font-size: 0.9rem; transition: 0.3s; }
+        nav a:hover { color: var(--oro-quemado); }
+
+        .nav-toggle {
+            display: none;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.14);
+            color: var(--texto-pergamino);
+            padding: 10px 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+
+        .nav-toggle:hover { background: rgba(255,255,255,0.14); }
+        .nav-toggle i { font-size: 1.1rem; }
+
+        footer a { color: #8d6e63; text-decoration: none; transition: color 0.3s ease; }
+        footer a:hover { color: var(--oro-quemado); }
+
+        /* ANIMACIÓN ENTRADA */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* HERO PRINCIPAL */
+        .hero-galeria {
+            height: 90vh; position: relative; display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(26, 21, 18, 1) 100%), 
+                        url('historico.jpg') center/cover; /* Tu foto de cabecera */
+            border-bottom: 2px solid var(--oro-viejo);
+        }
+        .hero-content { z-index: 2; text-align: center; animation: fadeIn 2s ease-out; }
+        .hero-galeria h2 { 
+            font-family: 'MedievalSharp'; color: var(--oro-quemado); 
+            font-size: clamp(3rem, 10vw, 6rem); text-shadow: 0 0 30px rgba(0,0,0,0.8);
+            letter-spacing: 5px;
+        }
+
+        /* CONTENEDOR DE LA GALERÍA */
+        .container { padding: 80px 5% 120px; max-width: 1400px; margin: 0 auto; }
+        
+        #contenedor-historicos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        /* NUEVA TARJETA: ESTILO HERO ENMARCADO CON CARRUSEL */
+        .history-item {
+            position: relative;
+            height: 450px; /* Altura grande y fija */
+            overflow: hidden;
+            border: 2px solid rgba(184, 146, 106, 0.3); /* Marco sutil */
+            transition: 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+            cursor: pointer;
+            animation: fadeIn 1s ease-out;
+        }
+
+        /* Contenedor del carrusel interno */
+        .carousel-track {
+            display: flex; /* Imágenes lado a lado */
+            width: 100%; height: 100%;
+            transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1); /* Deslizamiento suave */
+        }
+
+        /* La imagen de fondo de la tarjeta */
+        .item-image {
+            min-width: 100%; height: 100%; /* Cada imagen ocupa todo el ancho de la tarjeta */
+            object-fit: cover; /* Se ajusta sin deformarse */
+            transition: 0.8s ease;
+            filter: grayscale(30%) contrast(1.1); /* Efecto rústico inicial */
+        }
+
+        /* Superposición oscura y degradado (estilo Hero) */
+        .item-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.8) 80%, rgba(26,21,18,1) 100%);
+            z-index: 2;
+            transition: 0.5s ease;
+        }
+
+        /* Contenedor de texto sobre la imagen (estilo Hero) */
+        .item-text {
+            position: absolute; bottom: 0; left: 0; width: 100%;
+            padding: 40px;
+            z-index: 3;
+            transform: translateY(20px); /* Ligeramente hacia abajo */
+            transition: 0.5s ease;
+        }
+
+        .item-text h4 {
+            font-family: 'MedievalSharp'; color: var(--oro-quemado);
+            font-size: 2.2rem; text-transform: uppercase; letter-spacing: 2px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+            margin-bottom: 10px;
+        }
+
+        /* La descripción (oculta inicialmente) */
+        .item-text p {
+            font-size: 1.1rem; color: var(--texto-pergamino);
+            opacity: 0; /* Oculta */
+            transform: translateY(20px);
+            transition: 0.5s ease 0.1s; /* Retraso sutil */
+            max-height: 0; /* No ocupa espacio */
+            overflow: hidden;
+        }
+
+        /* Botones de control del carrusel */
+        .carousel-prev, .carousel-next {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            background: rgba(0,0,0,0.5); color: var(--oro-quemado);
+            border: 1px solid var(--oro-viejo); padding: 10px 15px;
+            font-family: 'MedievalSharp'; font-size: 1.2rem; cursor: pointer;
+            z-index: 10;
+            display: none; /* Ocultos inicialmente */
+            transition: 0.3s ease;
+        }
+        .carousel-prev { left: 10px; }
+        .carousel-next { right: 10px; }
+        .carousel-prev:hover, .carousel-next:hover {
+            background: rgba(184, 146, 106, 0.2); border-color: var(--oro-quemado);
+        }
+
+        /* EFECTOS HOVER (AL PASAR EL MOUSE) */
+        .history-item:hover {
+            border-color: var(--oro-quemado);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.7);
+            transform: translateY(-5px);
+        }
+
+        .history-item:hover .item-image {
+            transform: scale(1.05); /* Zoom suave */
+            filter: grayscale(0%) contrast(1.2); /* Recupera color */
+        }
+
+        .history-item:hover .item-overlay {
+            background: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.9) 100%);
+        }
+
+        .history-item:hover .item-text {
+            transform: translateY(0); /* Sube a su posición */
+        }
+
+        .history-item:hover .item-text p {
+            opacity: 1; /* Muestra texto */
+            transform: translateY(0);
+            max-height: 200px; /* Expande altura */
+            margin-top: 15px;
+        }
+
+        /* Mostrar botones en hover si hay múltiples imágenes */
+        .history-item.has-multiple:hover .carousel-prev,
+        .history-item.has-multiple:hover .carousel-next {
+            display: block;
+        }
+
+        /* Ajuste para tarjetas de SOLO TEXTO */
+        .history-item.no-media {
+            background-color: var(--piedra-oscura);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .history-item.no-media .item-text {
+            position: relative; transform: none; padding: 40px; text-align: center;
+        }
+        .history-item.no-media .item-text p { opacity: 1; max-height: none; transform: none; margin-top: 15px; }
+
+        /* VIDEO CONTAINER */
+        .video-container { position: relative; padding-bottom: 56.25%; height: 0; border: 1px solid var(--oro-viejo); margin-top: 20px; }
+        .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+
+        /* FOOTER UNIFICADO */
+        footer { padding: 100px 10% 50px; background: #0a0a0a; border-top: 3px solid var(--oro-viejo); margin-top: 100px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 60px; max-width: 1200px; margin: 0 auto; text-align: left; }
+        .footer-col h4 { font-family: 'MedievalSharp'; color: var(--oro-viejo); margin-bottom: 25px; }
+        .footer-col p { color: #8d6e63; margin-bottom: 15px; }
+        .footer-col ul { list-style: none; padding: 0; margin: 0; }
+        .footer-col li { margin-bottom: 12px; }
+        .footer-col a { color: #8d6e63; text-decoration: none; display: flex; align-items: center; gap: 10px; justify-content: flex-start; transition: color 0.3s ease; }
+        .footer-col a:hover { color: var(--oro-quemado); }
+        .footer-col i { width: 20px; color: var(--oro-viejo); }
+        .footer-copyright { width: 100%; text-align: center; color: #3e322b; letter-spacing: 3px; font-size: 0.8rem; padding-top: 50px; padding-bottom: 20px; border-top: 1px solid rgba(184, 146, 106, 0.1); margin-top: 40px; }
+
+        /* LIGHTBOX CON CARRUSEL */
+        #lightbox { 
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            background: rgba(0,0,0,0.98); display: none; 
+            justify-content: center; align-items: center; z-index: 2000; 
+            overflow: hidden;
+        }
+        #lightbox.has-multiple .carousel-prev,
+        #lightbox.has-multiple .carousel-next {
+            display: block;
+        }
+        #lb-img {
+            max-width: 90%; max-height: 85vh; border: 2px solid var(--oro-viejo); box-shadow: 0 0 50px rgba(0,0,0,1);
+            transition: opacity 0.4s ease;
+        }
+        #lightbox-close {
+            position: absolute; top: 20px; right: 20px;
+            color: var(--oro-quemado); font-family: 'MedievalSharp'; font-size: 2rem; cursor: pointer;
+            z-index: 2001;
+        }
+
+        @media (max-width: 768px) {
+            nav { padding: 15px 5%; }
+            .nav-toggle { display: inline-flex; }
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                width: 100%;
+                flex-direction: column;
+                gap: 12px;
+                background: rgba(26, 21, 18, 0.98);
+                padding: 20px 5%;
+                border-top: 1px solid rgba(184, 146, 106, 0.12);
+            }
+            nav.nav-open ul { display: flex; }
+            nav ul li { margin: 0; }
+            nav ul li a { display: block; padding: 10px 0; }
+            .hero-galeria { height: 55vh; }
+            .container { padding: 40px 5%; }
+            .history-item { height: 320px; }
+            .item-text h4 { font-size: 1.7rem; }
+            .carousel-prev, .carousel-next { padding: 8px 12px; font-size: 1rem; }
+            .footer-grid { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 30px; }
+            .footer-col { display: flex; flex-direction: column; align-items: center; text-align: center; width: 100%; }
+            .footer-col ul { display: flex; flex-direction: column; align-items: center; text-align: center; }
+            .footer-col a { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false"><i class="fas fa-bars"></i></button>
+        <a href="index.html" style="text-decoration:none"><h1>Archivo</h1></a>
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="cursos.html">Cursos</a></li>
+            <li><a href="descargables.html">Mediateca</a></li>
+            <li><a href="historico.html">Crónicas</a></li>
+            <li><a href="amigas.html">Alianzas</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero-galeria">
+        <div class="hero-content">
+            <h2>Experiencia y obras</h2>
+        </div>
+    </header>
+
+    <main class="container">
+        <div id="contenedor-historicos">
+            <p style="text-align:center; color: var(--oro-viejo);">Consultando los anales del tiempo...</p>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            
+            <div class="footer-col">
+                <h4>Antonio FUEGO Moretti</h4>
+                <p>Laboratorio de Bio-Construcción y Permacultura.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Navegación</h4>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="cursos.html">Cursos</a></li>
+                    <li><a href="descargables.html">Descargables</a></li>
+                    <li><a href="historico.html">Trayectoria</a></li>
+                    <li><a href="amigas.html">Alianzas</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Contacto</h4>
+                <ul>
+                    <li>
+                        <a href="https://www.facebook.com/antoniocolomoretti" target="_blank">
+                            <i class="fab fa-facebook-f"></i>
+                            <span>Facebook</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.instagram.com/fuegomoretti/" target="_blank">
+                            <i class="fab fa-instagram"></i>
+                            <span>Instagram</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.youtube.com/@colomoretti" target="_blank">
+                            <i class="fab fa-youtube"></i>
+                            <span>YouTube</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+        </div> 
+
+        <div class="footer-copyright">
+            ANNO MMXXVI · TODOS LOS DERECHOS RESERVADOS 
+        </div>
+    </footer>
+
+    <div id="lightbox">
+        <div id="lightbox-close" onclick="closeLB()">X</div>
+        <button class="carousel-prev" onclick="changeImageLB(-1)">◀</button>
+        <img src="" id="lb-img" alt="Vista ampliada">
+        <button class="carousel-next" onclick="changeImageLB(1)">▶</button>
+    </div>
+
+    <script>
+        const SHEET_ID = '13Qqp0VlWF94msoKVss6cRxKvtpxkpds_5V4wdIGPmfE';
+        const URL_CSV = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv`;
+
+        // Datos del carrusel para el Lightbox
+        let currentImageLBIndex = 0;
+        let lbImagesList = [];
+
+        async function cargar() {
+            try {
+                const res = await fetch(URL_CSV);
+                if (!res.ok) throw new Error("No se pudo conectar");
+                const csv = await res.text();
+                
+                // Procesamiento de filas robusco
+                const rows = csv.split(/\r?\n/).slice(1).map(r => 
+                    r.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/)
+                     .map(c => c.replace(/^"|"$/g, '').trim())
+                );
+                
+                const container = document.getElementById('contenedor-historicos');
+                let html = "";
+                
+                rows.forEach((col, index) => {
+                    // Solo procesa si la columna A dice 'historico'
+                    if (col[0] && col[0].toLowerCase().includes('historico')) {
+                        const titulo = col[1] || "Sin Título";
+                        const desc = col[2] || "";
+                        
+                        // Busca primero en la columna E (Imagen ImgBB)
+                        const rawUrl = col[3] || col[3] || "#"; 
+                        
+                        // SEPARAR POR COMA PARA MÚLTIPLES IMÁGENES
+                        const urls = rawUrl.split(',').map(u => u.trim());
+                        const primeraUrl = urls[0];
+
+                        const esVideo = primeraUrl.includes("youtube.com") || primeraUrl.includes("youtu.be");
+                        const esImagen = primeraUrl.match(/\.(jpeg|jpg|gif|png|webp|avif)/i) || primeraUrl.includes("ibb.co");
+
+                        if (esVideo) {
+                            const vidId = primeraUrl.match(/(?:v=|\/embed\/|youtu\.be\/)([^&?\/]+)/)[1];
+                            html += `
+                                <article class="history-item video-item">
+                                    <div class="item-text" style="position:relative; transform:none; opacity:1; padding:20px;">
+                                        <h4>${titulo}</h4>
+                                        <p style="opacity:1; max-height:none;">${desc}</p>
+                                    </div>
+                                    <div class="video-container">
+                                        <iframe src="https://www.youtube.com/embed/${vidId}" allowfullscreen></iframe>
+                                    </div>
+                                </article>`;
+                        } else if (esImagen) {
+                            // FORMATO CON CARRUSEL
+                            const hasMultiple = urls.length > 1;
+                            
+                            let imagesHtml = '';
+                            urls.forEach(u => {
+                                imagesHtml += `<img src="${u}" class="item-image" alt="${titulo}" loading="lazy">`;
+                            });
+
+                            const carouselId = `carousel-${index}`;
+                            
+                            html += `
+                                <article class="history-item ${hasMultiple ? 'has-multiple' : ''}" id="${carouselId}">
+                                    ${hasMultiple ? `<button class="carousel-prev" onclick="moveCarousel('${carouselId}', -1)">◀</button>` : ''}
+                                    <div class="carousel-track">
+                                        ${imagesHtml}
+                                    </div>
+                                    ${hasMultiple ? `<button class="carousel-next" onclick="moveCarousel('${carouselId}', 1)">▶</button>` : ''}
+                                    <div class="item-overlay"></div>
+                                    <div class="item-text">
+                                        <h4>${titulo}</h4>
+                                        <p>${desc}</p>
+                                    </div>
+                                    <div class="open-lb" onclick="openLB([${urls.map(u => `'${u}'`).join(',')}], 0)" style="position:absolute; inset:0; z-index:4"></div>
+                                </article>`;
+                        } else {
+                            // Formato para link de texto
+                            html += `
+                                <article class="history-item no-media" onclick="window.open('${primeraUrl}', '_blank')">
+                                    <div class="item-text">
+                                        <h4>${titulo}</h4>
+                                        <p>${desc}</p>
+                                        <span class="btn-link-texto" style="margin-top:20px;">Explorar Crónica Completa ↗</span>
+                                    </div>
+                                </article>`;
+                        }
+                    }
+                });
+                
+                container.innerHTML = html || "<p style='text-align:center'>No hay crónicas disponibles.</p>";
+            } catch (e) { 
+                console.error("Error:", e);
+                document.getElementById('contenedor-historicos').innerHTML = "<p style='text-align:center'>Error al cargar los datos.</p>";
+            }
+        }
+
+        // --- LÓGICA DEL CARRUSEL EN LA TARJETA ---
+        const carouselsData = {}; // Guardar el índice actual de cada carrusel
+
+        function moveCarousel(carouselId, direction) {
+            const carousel = document.getElementById(carouselId);
+            const track = carousel.querySelector('.carousel-track');
+            const images = track.querySelectorAll('.item-image');
+            const numImages = images.length;
+
+            if (!carouselsData[carouselId]) {
+                carouselsData[carouselId] = 0;
+            }
+
+            let currentIndex = carouselsData[carouselId];
+            currentIndex = (currentIndex + direction + numImages) % numImages;
+            
+            // Mover el "track" horizontalmente
+            const percentage = -(currentIndex * 100);
+            track.style.transform = `translateX(${percentage}%)`;
+            
+            carouselsData[carouselId] = currentIndex;
+        }
+
+        // --- LÓGICA DEL LIGHTBOX CON CARRUSEL ---
+        function openLB(images, initialIndex) { 
+            lbImagesList = images;
+            currentImageLBIndex = initialIndex;
+            updateLBImage();
+            
+            const lightbox = document.getElementById('lightbox');
+            if (images.length > 1) {
+                lightbox.classList.add('has-multiple');
+            } else {
+                lightbox.classList.remove('has-multiple');
+            }
+            lightbox.style.display = 'flex'; 
+        }
+
+        function closeLB() {
+            document.getElementById('lightbox').style.display = 'none'; 
+        }
+
+        function updateLBImage() {
+            const lbImg = document.getElementById('lb-img');
+            lbImg.style.opacity = '0'; // Efecto fade out suave
+
+            // Cambiar imagen y efecto fade in
+            setTimeout(() => {
+                lbImg.src = lbImagesList[currentImageLBIndex];
+                lbImg.style.opacity = '1';
+            }, 300);
+        }
+
+        function changeImageLB(direction) {
+            currentImageLBIndex = (currentImageLBIndex + direction + lbImagesList.length) % lbImagesList.length;
+            updateLBImage();
+        }
+
+        // Tecla ESC para cerrar, flechas para navegar en Lightbox
+        document.addEventListener('keydown', (e) => {
+            if (document.getElementById('lightbox').style.display === 'flex') {
+                if (e.key === "Escape") closeLB();
+                if (e.key === "ArrowLeft") changeImageLB(-1);
+                if (e.key === "ArrowRight") changeImageLB(1);
+            }
+        });
+
+        const navToggle = document.querySelector('.nav-toggle');
+        const mainNav = document.querySelector('nav');
+        if (navToggle && mainNav) {
+            navToggle.addEventListener('click', () => {
+                const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+                navToggle.setAttribute('aria-expanded', String(!expanded));
+                mainNav.classList.toggle('nav-open');
+            });
+            document.querySelectorAll('nav ul a').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (mainNav.classList.contains('nav-open')) {
+                        mainNav.classList.remove('nav-open');
+                        navToggle.setAttribute('aria-expanded', 'false');
+                    }
+                });
+            });
+        }
+
+        cargar();
+    </script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>N-PRDGM | Antonio Moretti</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,700;1,400&family=MedievalSharp&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --oro-viejo: #b8926a;
+            --tierra: #1a1512;
+            --piedra-oscura: #2d241e;
+            --musgo-profundo: #2a332a;
+            --barro-seco: #4e342e;
+            --lacre: #8b1e1e;
+            --texto-pergamino: #d7ccc8;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            color: var(--texto-pergamino);
+            background-color: var(--tierra);
+            font-family: 'Crimson Pro', serif;
+            line-height: 1.6;
+        }
+
+        /* NAVIGATION */
+        nav {
+            position: fixed; width: 100%; top: 0; display: flex; justify-content: space-between;
+            padding: 15px 50px; background: rgba(26, 21, 18, 0.98);
+            backdrop-filter: blur(8px); border-bottom: 2px solid var(--oro-viejo); z-index: 1000;
+        }
+        nav h1 { font-family: 'MedievalSharp', cursive; color: var(--oro-viejo); font-size: 1.4rem; }
+        nav ul { display: flex; list-style: none; gap: 25px; align-items: center; }
+        nav a { text-decoration: none; color: var(--texto-pergamino); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* HERO */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&q=80&w=1600') fixed center/cover;
+            display: flex; align-items: center; justify-content: center; text-align: center;
+        }
+        .hero-box {
+            background: rgba(26, 21, 18, 0.9); padding: 50px 80px;
+            border: 2px solid var(--oro-viejo);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+        }
+        .hero h2 { 
+            font-family: 'MedievalSharp', cursive; font-size: clamp(45px, 7vw, 80px); 
+            margin-bottom: 30px; text-transform: uppercase; letter-spacing: 3px;
+            color: var(--oro-viejo); text-shadow: 2px 2px 4px black;
+        }
+        
+        .btn {
+            text-decoration: none; font-family: 'MedievalSharp', cursive; padding: 15px 35px;
+            border: 1px solid var(--oro-viejo); color: white; text-transform: uppercase;
+            font-size: 0.9rem; transition: 0.4s; background: var(--musgo-profundo);
+        }
+        .btn:hover { background: var(--oro-viejo); color: var(--tierra); transform: translateY(-3px); }
+
+        /* SECCIONES */
+        section { padding: 100px 12%; text-align: center; }
+        .section-paper { background-color: var(--piedra-oscura); background-image: url('https://www.transparenttextures.com/patterns/dark-matter.png'); }
+        
+        h3 { font-family: 'MedievalSharp', cursive; font-size: 2.8rem; margin-bottom: 40px; color: var(--oro-viejo); border-bottom: 1px solid var(--oro-viejo); display: inline-block; }
+        
+        .drop-cap::first-letter {
+            font-family: 'MedievalSharp', cursive; font-size: 4.5rem; float: left; margin-right: 15px; color: var(--oro-viejo); background: var(--tierra); padding: 10px 15px; line-height: 0.8; margin-top: 10px;
+        }
+
+        /* WINDOWS / PARALLAX */
+        .window-parallax {
+            height: 450px; background-attachment: fixed; background-position: center; background-size: cover;
+            border-top: 2px solid var(--oro-viejo); border-bottom: 2px solid var(--oro-viejo);
+        }
+
+        /* CRONOGRAMA FLOTANTE */
+        .window-talleres {
+            height: 550px; background-attachment: fixed; background-position: center; background-size: cover;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .cronograma-overlay {
+            background: rgba(26, 21, 18, 0.94); padding: 50px; border: 2px solid var(--oro-viejo);
+            width: 85%; max-width: 900px; text-align: center;
+        }
+        .events-grid { display: flex; justify-content: space-around; gap: 30px; margin-top: 20px; }
+        .event-item span { font-family: 'MedievalSharp'; font-size: 2.2rem; color: var(--oro-viejo); display: block; }
+
+        /* GRIDS */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; margin-top: 50px; }
+        .organic-card {
+            background: rgba(0, 0, 0, 0.3); padding: 30px; border: 1px solid var(--oro-viejo); text-align: left;
+        }
+        .organic-card img {
+            width: 100%; height: 220px; object-fit: cover; margin-bottom: 20px; border: 2px solid var(--oro-viejo);
+        }
+
+        /* CONTACT AREA */
+        .contact-area { padding: 80px 20px; background: var(--tierra); border-top: 2px solid var(--oro-viejo); }
+        .btn-sello {
+            margin: 30px auto 0; width: 150px; height: 140px; background: var(--lacre); color: white; border: none;
+            font-family: 'MedievalSharp'; cursor: pointer; border-radius: 50% 40% 60% 40%;
+            display: flex; align-items: center; justify-content: center; text-transform: uppercase; transition: 0.3s;
+        }
+        .btn-sello:hover { transform: scale(1.1) rotate(5deg); box-shadow: 0 0 20px var(--lacre); }
+
+        /* FOOTER "VENDE HUMO" */
+        footer {
+            padding: 100px 10% 40px; background: #0a0807; color: #6d5b4e; border-top: 3px solid var(--oro-viejo);
+        }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 50px; text-align: left; margin-bottom: 60px; }
+        .footer-col h4 { color: var(--oro-viejo); font-family: 'MedievalSharp'; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 10px; }
+        .footer-col a { color: #8d6e63; text-decoration: none; transition: 0.3s; font-size: 0.9rem; }
+        .footer-col a:hover { color: var(--oro-viejo); padding-left: 5px; }
+
+        @media (max-width: 768px) {
+            nav ul { display: none; }
+            .events-grid { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <h1>N-PRDGM</h1>
+        <ul>
+            <li><a href="#biografia">Autor</a></li>
+            <li><a href="#principios">Leyes</a></li>
+            <li><a href="#talleres">Talleres</a></li>
+            <li><a href="#bitacora">Bitácora</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-box">
+            <h2>Antonio Moretti</h2>
+            <a href="#contacto" class="btn">Unirse al Feudo</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="biografia" class="section-paper">
+            <h3>Antonio Moretti</h3>
+            <p class="drop-cap">
+                N-PRDGM no es solo técnica, es un manifiesto vivo. Regeneramos el suelo para sanar el alma, levantando refugios de barro y paja que respiran con la misma cadencia que quienes los habitan.
+            </p>
+        </section>
+
+        <section id="principios" style="background-color: var(--musgo-profundo);">
+            <h3>Leyes del Feudo</h3>
+            <div class="grid">
+                <article class="organic-card">
+                    <img src="https://images.unsplash.com/photo-1500595046743-ddf4d3d753fd?auto=format&fit=crop&w=500">
+                    <h4 style="font-family:'MedievalSharp'; color: var(--oro-viejo); margin-bottom:10px;">Cuidar la Tierra</h4>
+                    <p>La protección sagrada de los suelos es el primer mandato de nuestra estirpe.</p>
+                </article>
+                <article class="organic-card">
+                    <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=500">
+                    <h4 style="font-family:'MedievalSharp'; color: var(--oro-viejo); margin-bottom:10px;">Cuidar la Gente</h4>
+                    <p>Comunidades de apoyo mutuo forjadas en el intercambio de saberes reales.</p>
+                </article>
+            </div>
+        </section>
+
+        <div id="talleres" class="window-talleres" style="background-image: url('https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&q=80&w=1600');">
+            <div class="cronograma-overlay">
+                <h3 style="border:none; margin-bottom:10px;">Saberes en Marcha</h3>
+                <div class="events-grid">
+                    <div class="event-item">
+                        <span>15 ABRIL</span>
+                        <p>Cimientos Naturales</p>
+                    </div>
+                    <div class="event-item">
+                        <span>22 MAYO</span>
+                        <p>Técnica de Quincha</p>
+                    </div>
+                    <div class="event-item">
+                        <span>10 JUNIO</span>
+                        <p>Techos Vivos</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section id="bitacora" style="background-color: var(--barro-seco);">
+            <h3>Bitácora de Obras</h3>
+            <div class="grid">
+                <article class="organic-card">
+                    <img src="https://images.unsplash.com/photo-1523741543316-beb7fc7023d8?auto=format&fit=crop&w=500">
+                    <h4 style="font-family:'MedievalSharp'; color: var(--oro-viejo); margin-bottom:10px;">Refugios de Barro</h4>
+                    <p>Viviendas que desafían el tiempo, modeladas con la mano y el suelo local.</p>
+                </article>
+                <article class="organic-card">
+                    <img src="https://images.unsplash.com/photo-1533090161767-e6ffed986c88?auto=format&fit=crop&w=500">
+                    <h4 style="font-family:'MedievalSharp'; color: var(--oro-viejo); margin-bottom:10px;">Manuales Forjados</h4>
+                    <p>Registro técnico y espiritual de cada construcción para la posteridad.</p>
+                </article>
+            </div>
+        </section>
+
+        <div class="window-parallax" style="background-image: url('https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&q=80&w=1600');"></div>
+
+        <section id="contacto" class="contact-area">
+            <h3 style="border:none; margin-bottom:10px;">El Llamado</h3>
+            <p style="color:var(--oro-viejo); font-style: italic; font-size: 1.2rem;">"Si la tierra te nombra, envía tu misiva para sellar la alianza."</p>
+            <button class="btn-sello">Sellar<br>Mensaje</button>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>N-PRDGM</h4>
+                <p>Laboratorio de Bio-Construcción y Permacultura. Transformando la materia en hogar.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Navegación</h4>
+                <ul>
+                    <li><a href="#biografia">El Autor</a></li>
+                    <li><a href="#talleres">Talleres y Cursos</a></li>
+                    <li><a href="#bitacora">Proyectos Activos</a></li>
+                    <li><a href="#principios">Leyes del Suelo</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Recursos</h4>
+                <ul>
+                    <li><a href="#">Descargar PDF Quincha</a></li>
+                    <li><a href="#">Guía de Suelos</a></li>
+                    <li><a href="#">Galería de Obras</a></li>
+                    <li><a href="#">Alianzas</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contacto</h4>
+                <p>Zárate - Campana, Argentina</p>
+                <p>info@nprdgm.com</p>
+                <p>@antonio_moretti_ok</p>
+            </div>
+        </div>
+        <div style="border-top: 1px solid #1a1512; padding-top: 30px;">
+            <p style="font-size: 0.8rem; letter-spacing: 3px; color: #3e322b;">ANNO MMXXVI · FILIAL CAMPANA · TODOS LOS DERECHOS RESERVADOS AL FEUDO</p>
+        </div>
+    </footer>
+
+</body>
+</html>
